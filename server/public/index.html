@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>PDF Upload Test</title>
+</head>
+<body>
+  <h2>Upload Health Report PDF</h2>
+  <input type="file" id="pdfFile" />
+  <button onclick="uploadPdf()">Upload</button>
+
+  <h3>Extracted JSON:</h3>
+  <pre id="output" style="background: #f0f0f0; padding: 10px;"></pre>
+
+  <script>
+    async function uploadPdf() {
+      const fileInput = document.getElementById("pdfFile");
+      const output = document.getElementById("output");
+
+      if (!fileInput.files.length) {
+        output.textContent = "Please select a file first.";
+        return;
+      }
+
+      const formData = new FormData();
+      formData.append("file", fileInput.files[0]);
+
+      try {
+        const response = await fetch("http://localhost:5000/upload", {
+          method: "POST",
+          body: formData
+        });
+
+        const result = await response.json();
+        output.textContent = JSON.stringify(result, null, 2);
+      } catch (err) {
+        output.textContent = "Error: " + err.message;
+      }
+    }
+  </script>
+</body>
+</html>
